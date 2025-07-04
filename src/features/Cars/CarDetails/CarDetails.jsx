@@ -6,38 +6,47 @@ import "./CarDetails.css";
 const CarDetails = () => {
   const { id } = useParams();
   const [car, setCar] = useState(null);
+  const [carImages, setCarImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchCar = async () => {
+    const fetchCarAndImages = async () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await api.get(`/CarListing/${id}`);
-        setCar(res.data);
+        const [carRes, imagesRes] = await Promise.all([
+          api.get(`/CarListing/${id}`),
+          api.get(`/CarImage`, { params: { page: 1, pageSize: 1000 } })
+        ]);
+        setCar(carRes.data);
+        setCarImages(imagesRes.data.filter(img => Number(img.carId) === Number(id)));
       } catch (err) {
         setError("Failed to load car details.");
       } finally {
         setLoading(false);
       }
     };
-    fetchCar();
+    fetchCarAndImages();
   }, [id]);
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div style={{ color: "red" }}>{error}</div>;
   if (!car) return <div>Car not found.</div>;
 
+  // Get the primary image or first image or fallback
+  const getMainImage = () => {
+    if (!carImages.length) return "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80";
+    const primary = carImages.find(img => img.isPrimary);
+    return (primary ? primary.imageUrl : carImages[0].imageUrl) || "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80";
+  };
+
   return (
     <div className="car-details-container">
       <Link to="/cars" className="car-details-back">&larr; Back to Car List</Link>
       <h1 className="car-details-title">{car.title}</h1>
       <img
-        src={
-          car.img ||
-          "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80"
-        }
+        src={getMainImage()}
         alt={car.title}
         className="car-details-img"
       />
@@ -60,6 +69,22 @@ const CarDetails = () => {
         <li><b>Created At:</b> {car.createdAt ? new Date(car.createdAt).toLocaleString() : "-"}</li>
         <li><b>Updated At:</b> {car.updatedAt ? new Date(car.updatedAt).toLocaleString() : "-"}</li>
       </ul>
+      {/* Optionally, show a gallery of all images below */}
+      {carImages.length > 1 && (
+        <div style={{ marginTop: 24 }}>
+          <h3>Gallery</h3>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            {carImages.map(img => (
+              <img
+                key={img.id}
+                src={img.imageUrl}
+                alt="Car"
+                style={{ width: 120, height: 80, objectFit: 'cover', borderRadius: 6, border: '1px solid #eee' }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
