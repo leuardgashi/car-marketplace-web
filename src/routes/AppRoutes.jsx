@@ -58,7 +58,9 @@ const AppRoutes = () => {
         path="/login"
         element={
           <ProtectedRoute requiredRole="guest" fallbackPath="/">
-            <Login />
+            <MainLayout>
+              <Login />
+            </MainLayout>
           </ProtectedRoute>
         }
       />
@@ -66,7 +68,9 @@ const AppRoutes = () => {
         path="/register"
         element={
           <ProtectedRoute requiredRole="guest" fallbackPath="/">
-            <Register />
+            <MainLayout>
+              <Register />
+            </MainLayout>
           </ProtectedRoute>
         }
       />
@@ -130,7 +134,9 @@ const AppRoutes = () => {
         path="/dealer/dashboard"
         element={
           <ProtectedRoute requiredPermission="canManageDealership">
-            <DealerDashboard />
+            <MainLayout>
+              <DealerDashboard />
+            </MainLayout>
           </ProtectedRoute>
         }
       />
@@ -140,7 +146,9 @@ const AppRoutes = () => {
         path="/admin/*"
         element={
           <ProtectedRoute requiredPermission="canAccessAdminDashboard">
-            <AdminDashboard />
+            <MainLayout>
+              <AdminDashboard />
+            </MainLayout>
           </ProtectedRoute>
         }
       />

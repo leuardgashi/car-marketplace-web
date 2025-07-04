@@ -1,0 +1,89 @@
+.unauth-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  z-index: 100;
+}
+
+.unauth-card {
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 4px 24px rgba(218,16,16,0.10);
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem 2rem 2rem;
+  text-align: center;
+  max-width: 350px;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  max-height: 95vh;
+  overflow: auto;
+}
+.unauth-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+.unauth-card h1 {
+  font-size: 2.2rem;
+  color: #da1010;
+  margin-bottom: 0.5rem;
+  font-weight: 900;
+}
+.unauth-card p {
+  color: #222;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.unauth-btn {
+  display: inline-block;
+  background: #da1010;
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 2px 8px rgba(218,16,16,0.08);
+}
+.unauth-btn:hover {
+  background: #111;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .unauth-card {
+    padding: 1.5rem 0.5rem 1rem 0.5rem;
+    max-width: 95vw;
+  }
+}
+
+.unauth-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.unauth-icon svg {
+  width: 54px;
+  height: 54px;
+  display: block;
+}
+
+.animate-pop {
+  animation: popInUnauth 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes popInUnauth {
+  0% { transform: scale(0.7) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+  80% { transform: scale(0.97) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.animate-bounce {
+  animation: bounceUnauth 1.2s infinite alternate cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes bounceUnauth {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-18px); }
+}

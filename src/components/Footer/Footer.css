@@ -87,6 +87,12 @@
 .footer-icon svg {
   display: block;
 }
+.footer-icon:hover svg path,
+.footer-icon:hover svg circle,
+.footer-icon:hover svg rect {
+  fill: #fff !important;
+  stroke: #fff !important;
+}
 
 .footer-copyright {
   width: 100%;

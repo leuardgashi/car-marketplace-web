@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import Logo from "../../assets/images/carLogo.png";
 import "./Navbar.css";
@@ -14,15 +14,21 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isAuthenticated, role, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <nav className="navbar glassy-navbar">
       <div className="navbar-logo">
         <Link to="/">
           <img src={Logo} alt="Car Marketplace Logo" className="logo-img" />
-          {/* <span className="brand-name">CarMarket</span> */}
+          <span className="brand-name">CarMarket</span>
         </Link>
       </div>
       <div className={`navbar-links ${isOpen ? "active" : ""}`}>
@@ -60,7 +66,7 @@ const Navbar = () => {
             >
               Profile
             </Link>
-            <button className="logout-btn" onClick={logout}>
+            <button className="logout-btn" onClick={handleLogout}>
               Logout
             </button>
           </>
