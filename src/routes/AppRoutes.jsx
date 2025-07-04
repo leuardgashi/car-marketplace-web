@@ -1,0 +1,169 @@
+import { Routes, Route } from "react-router-dom"
+import MainLayout from "../layouts/MainLayout/MainLayout"
+import ProtectedRoute from "../components/ProtectedRoute"
+
+// Pages
+import Home from "../pages/Home/Home"
+import Login from "../features/Auth/Login/Login"
+import Register from "../features/Auth/Register/Register"
+import CarList from "../features/Cars/CarList"
+import CarDetails from "../features/Cars/CarDetails"
+import AddCar from "../features/Cars/AddCar"
+import EditCar from "../features/Cars/EditCar"
+import UserProfile from "../features/Users/UserProfile"
+import AdminDashboard from "../pages/Admin/AdminDashboard"
+import DealerDashboard from "../pages/Dealer/DealerDashboard"
+import Unauthorized from "../pages/Unauthorized/Unauthorized"
+import NotFound from "../pages/NotFound/NotFound"
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      {/* Public routes */}
+      <Route
+        path="/"
+        element={
+          <MainLayout>
+            <Home />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/cars"
+        element={
+          <MainLayout>
+            <CarList />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/cars/:id"
+        element={
+          <MainLayout>
+            <CarDetails />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/dealers"
+        element={
+          <MainLayout>
+            <div>Dealers Page</div>
+          </MainLayout>
+        }
+      />
+
+      {/* Auth routes (guest only) */}
+      <Route
+        path="/login"
+        element={
+          <ProtectedRoute requiredRole="guest" fallbackPath="/">
+            <Login />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          <ProtectedRoute requiredRole="guest" fallbackPath="/">
+            <Register />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* User routes */}
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute requiredRole="user">
+            <MainLayout>
+              <UserProfile />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/favorites"
+        element={
+          <ProtectedRoute requiredPermission="canFavoriteListings">
+            <MainLayout>
+              <div>My Favorites</div>
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/my-listings"
+        element={
+          <ProtectedRoute requiredPermission="canCreateListings">
+            <MainLayout>
+              <div>My Listings</div>
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Car management routes */}
+      <Route
+        path="/cars/add"
+        element={
+          <ProtectedRoute requiredPermission="canCreateListings">
+            <MainLayout>
+              <AddCar />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cars/:id/edit"
+        element={
+          <ProtectedRoute requiredPermission="canCreateListings">
+            <MainLayout>
+              <EditCar />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Dealer routes */}
+      <Route
+        path="/dealer/dashboard"
+        element={
+          <ProtectedRoute requiredPermission="canManageDealership">
+            <DealerDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Admin routes */}
+      <Route
+        path="/admin/*"
+        element={
+          <ProtectedRoute requiredPermission="canAccessAdminDashboard">
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Error routes */}
+      <Route
+        path="/unauthorized"
+        element={
+          <MainLayout>
+            <Unauthorized />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="*"
+        element={
+          <MainLayout>
+            <NotFound />
+          </MainLayout>
+        }
+      />
+    </Routes>
+  )
+}
+
+export default AppRoutes
