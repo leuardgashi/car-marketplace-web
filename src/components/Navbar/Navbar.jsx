@@ -1,21 +1,82 @@
 import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
+import Logo from "../../assets/images/carLogo.png";
 import "./Navbar.css";
-import Logo from "../../assets/images/carLogo.png"
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/cars", label: "Cars" },
+  { to: "/dealers", label: "Dealers" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated, role, logout } = useAuth();
+  const location = useLocation();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <nav className="navbar">
-      <div className="navbar-logo"><span>MyLogo</span></div>
-      <div className={`navbar-links ${isOpen ? "active" : ""}`}>
-        <a href="#home">Home</a>
-        <a href="#product">Product</a>
-        <a href="#login">Login</a>
+    <nav className="navbar glassy-navbar">
+      <div className="navbar-logo">
+        <Link to="/">
+          <img src={Logo} alt="Car Marketplace Logo" className="logo-img" />
+          {/* <span className="brand-name">CarMarket</span> */}
+        </Link>
       </div>
-      <div className="menu-toggle" onClick={toggleMenu}>
+      <div className={`navbar-links ${isOpen ? "active" : ""}`}>
+        {navLinks.map((link) => (
+          <Link
+            key={link.to}
+            to={link.to}
+            className={location.pathname === link.to ? "active-link" : ""}
+            onClick={() => setIsOpen(false)}
+          >
+            {link.label}
+          </Link>
+        ))}
+        {role === "admin" && (
+          <Link
+            to="/admin"
+            className={location.pathname === "/admin" ? "active-link" : ""}
+          >
+            Admin
+          </Link>
+        )}
+        {role === "dealer" && (
+          <Link
+            to="/dealer"
+            className={location.pathname === "/dealer" ? "active-link" : ""}
+          >
+            Dealer
+          </Link>
+        )}
+        {isAuthenticated ? (
+          <>
+            <Link
+              to="/profile"
+              className={location.pathname === "/profile" ? "active-link" : ""}
+            >
+              Profile
+            </Link>
+            <button className="logout-btn" onClick={logout}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <Link
+            to="/login"
+            className={location.pathname === "/login" ? "active-link" : ""}
+          >
+            Login
+          </Link>
+        )}
+      </div>
+      <div
+        className={`menu-toggle ${isOpen ? "open" : ""}`}
+        onClick={toggleMenu}
+      >
         <span className="bar"></span>
         <span className="bar"></span>
         <span className="bar"></span>
