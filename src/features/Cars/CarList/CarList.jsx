@@ -1,10 +1,38 @@
 import { useState, useEffect } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Phone,
+  Calendar,
+  Car,
+  MapPin,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../../../services/Api";
 import "./CarList.css";
 
 const PAGE_SIZE = 10;
-const AUTO_SLIDE_INTERVAL = 2500;
+const AUTO_SLIDE_INTERVAL = 3000;
+
+const LoadingSkeleton = () => (
+  <div className="car-grid">
+    {[...Array(6)].map((_, i) => (
+      <div key={i} className="car-card-skeleton">
+        <div className="skeleton-image"></div>
+        <div className="skeleton-content">
+          <div className="skeleton-title"></div>
+          <div className="skeleton-text"></div>
+          <div className="skeleton-text short"></div>
+          <div className="skeleton-buttons">
+            <div className="skeleton-button"></div>
+            <div className="skeleton-button"></div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
 
 const CarList = () => {
   const [cars, setCars] = useState([]);
@@ -31,6 +59,7 @@ const CarList = () => {
         setLoading(false);
       }
     };
+
     fetchCarsAndImages();
   }, [page]);
 
@@ -38,22 +67,31 @@ const CarList = () => {
     const interval = setInterval(() => {
       setSlideIndexes((prev) => {
         const next = { ...prev };
-        cars.forEach(car => {
-          const images = carImages.filter(img => Number(img.carId) === Number(car.id));
+        cars.forEach((car) => {
+          const images = carImages.filter(
+            (img) => Number(img.carId) === Number(car.id)
+          );
           if (images.length > 1) {
-            next[car.id] = typeof next[car.id] === "number" ? (next[car.id] + 1) % images.length : 1;
+            next[car.id] =
+              typeof next[car.id] === "number"
+                ? (next[car.id] + 1) % images.length
+                : 1;
           }
         });
         return next;
       });
     }, AUTO_SLIDE_INTERVAL);
+
     return () => clearInterval(interval);
   }, [cars, carImages]);
 
-  const getCarImages = (carId) => carImages.filter(img => Number(img.carId) === Number(carId));
+  const getCarImages = (carId) =>
+    carImages.filter((img) => Number(img.carId) === Number(carId));
+
   const getCurrentImage = (carId) => {
     const images = getCarImages(carId);
-    if (!images.length) return "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=400&q=80";
+    if (!images.length)
+      return "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80";
     const idx = slideIndexes[carId] || 0;
     return images[idx % images.length].imageUrl;
   };
@@ -63,71 +101,114 @@ const CarList = () => {
 
   return (
     <div className="car-list-container">
-      <h1 className="car-list-title">Car List</h1>
+      <div className="header-section">
+        <h1 className="car-list-title">
+          Premium Car Collection
+          <span className="title-accent"></span>
+        </h1>
+        <p className="car-list-subtitle">
+          Discover exceptional vehicles crafted for the extraordinary
+        </p>
+      </div>
+
       {loading ? (
-        <div>Loading...</div>
+        <LoadingSkeleton />
       ) : error ? (
-        <div style={{ color: "red" }}>{error}</div>
+        <div className="error-state">
+          <div className="error-icon">⚠️</div>
+          <h3>Oops! Something went wrong</h3>
+          <p>{error}</p>
+        </div>
       ) : (
         <>
           <div className="car-grid">
             {cars.length === 0 ? (
-              <div className="car-list-empty">
-                No cars found. Please check your API or add some cars.
+              <div className="empty-state">
+                <div className="empty-icon">🚗</div>
+                <h3>No cars available</h3>
+                <p>Check back soon for new arrivals</p>
               </div>
             ) : (
               cars.map((car, idx) => (
-                <div key={car.id} className={`car-card delay-${idx + 1}`}>
-                  <div className="car-img-wrap" style={{ position: "relative" }}>
+                <div
+                  key={car.id}
+                  className="car-card"
+                  style={{ animationDelay: `${idx * 0.1}s` }}
+                >
+                  <div className="car-image-container">
                     <img
-                      src={getCurrentImage(car.id)}
+                      src={getCurrentImage(car.id) || "/placeholder.svg"}
                       alt={car.title}
+                      className="car-image"
                     />
-                    {/* Carousel dots */}
-                    <div style={{
-                      position: "absolute", bottom: 10, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 6
-                    }}>
-                      {getCarImages(car.id).map((img, i) => (
-                        <span
-                          key={img.id}
-                          style={{
-                            width: 10, height: 10, borderRadius: "50%",
-                            background: (slideIndexes[car.id] || 0) === i ? "#da1010" : "#fff",
-                            border: "1.5px solid #da1010", display: "inline-block"
-                          }}
-                        />
-                      ))}
-                    </div>
-                    <div className="car-card-badge">
+
+                    {/* Year badge */}
+                    <div className="year-badge">
+                      <Calendar size={14} />
                       {car.manufactureYear || "-"}
                     </div>
+
+                    {/* Price tag */}
                     {car.price && (
-                      <div className="car-card-price">
+                      <div className="price-tag">
                         {car.price} {car.currency || ""}
                       </div>
                     )}
+
+                    {/* Carousel indicators */}
+                    {getCarImages(car.id).length > 1 && (
+                      <div className="carousel-indicators">
+                        {getCarImages(car.id).map((_, i) => (
+                          <div
+                            key={i}
+                            className={`indicator ${
+                              (slideIndexes[car.id] || 0) === i ? "active" : ""
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <div className="car-info">
-                    <h3>{car.title}</h3>
-                    <p>{car.manufactureYear} &bull; {car.mileageKm ? `${car.mileageKm} km` : "Mileage N/A"}</p>
-                    <p style={{ color: "#da1010", fontWeight: 700 }}>
-                      {car.price ? `${car.price} ${car.currency || ""}` : "Price on request"}
+
+                  <div className="car-content">
+                    <h3 className="car-title">{car.title}</h3>
+
+                    <div className="car-specs">
+                      <div className="spec-item">
+                        <Car size={16} />
+                        <span>
+                          {car.mileageKm
+                            ? `${car.mileageKm} km`
+                            : "Mileage N/A"}
+                        </span>
+                      </div>
+                      <div className="spec-item">
+                        <MapPin size={16} />
+                        <span>Available</span>
+                      </div>
+                    </div>
+
+                    <p className="car-description">
+                      {car.description?.slice(0, 80)}
+                      {car.description?.length > 80 ? "..." : ""}
                     </p>
-                    <p style={{ fontSize: "0.98rem", color: "#444", margin: "0.5rem 0 1rem 0" }}>
-                      {car.description?.slice(0, 60)}{car.description?.length > 60 ? "..." : ""}
-                    </p>
-                    <div style={{ display: "flex", gap: 10 }}>
+
+                    <div className="car-actions">
                       <a
                         href=""
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="car-card-details-btn"
-                        style={{ background: "#da1010", color: "#fff" }}
+                        className="action-btn primary"
                       >
+                        <Phone size={18} />
                         Contact
                       </a>
-                      <Link to={`/cars/${car.id}`} className="car-card-details-btn" style={{ background: "#fff", color: "#da1010", border: "1.5px solid #da1010" }}>
-                        View Details
+                      <Link
+                        to={`/cars/${car.id}`}
+                        className="action-btn secondary"
+                      >
+                        <Eye size={18} />
+                        Details
                       </Link>
                     </div>
                   </div>
@@ -135,13 +216,29 @@ const CarList = () => {
               ))
             )}
           </div>
-          <div className="car-pagination">
-            <button onClick={handlePrev} disabled={page === 1}>
+
+          <div className="pagination">
+            <button
+              onClick={handlePrev}
+              disabled={page === 1}
+              className="pagination-btn"
+            >
+              <ChevronLeft size={20} />
               Previous
             </button>
-            <span>Page {page}</span>
-            <button onClick={handleNext} disabled={cars.length < PAGE_SIZE}>
+
+            <div className="page-info">
+              <span className="page-number">{page}</span>
+              <span className="page-label">of many</span>
+            </div>
+
+            <button
+              onClick={handleNext}
+              disabled={cars.length < PAGE_SIZE}
+              className="pagination-btn"
+            >
               Next
+              <ChevronRight size={20} />
             </button>
           </div>
         </>

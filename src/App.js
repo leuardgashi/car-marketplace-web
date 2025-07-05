@@ -6,15 +6,15 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary"
 
 function App() {
   return (
-    <ErrorBoundary>
-      <Router>
-        <AuthProvider>
+    <Router>
+      <AuthProvider>
+        <ErrorBoundary>
           <div className="App">
             <AppRoutes />
           </div>
-        </AuthProvider>
-      </Router>
-    </ErrorBoundary>
+        </ErrorBoundary>
+      </AuthProvider>
+    </Router>
   )
 }
 
