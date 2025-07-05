@@ -279,6 +279,13 @@
   gap: 2rem;
 }
 
+/* Desktop: Force 4 columns for features */
+@media (min-width: 1200px) {
+  .features-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .feature-card {
   text-align: center;
   padding: 2rem;
@@ -366,6 +373,13 @@
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Desktop: Force 4 columns for cars */
+@media (min-width: 1200px) {
+  .cars-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .featured-car-card {
@@ -604,6 +618,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 2rem;
+}
+
+/* Desktop: Force 4 columns for loading skeleton */
+@media (min-width: 1200px) {
+  .loading-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .car-skeleton {

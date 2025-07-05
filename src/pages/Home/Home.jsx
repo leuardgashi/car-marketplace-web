@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 import api from "../../services/Api";
 import "./Home.css";
 
-const AUTO_SLIDE_INTERVAL = 3000;
+
 
 const Home = () => {
   const [animateHero, setAnimateHero] = useState(false);
@@ -24,7 +24,6 @@ const Home = () => {
   const [carImages, setCarImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [slideIndexes, setSlideIndexes] = useState({});
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -38,7 +37,7 @@ const Home = () => {
       setError(null);
       try {
         const [carsRes, imagesRes] = await Promise.all([
-          api.get("/CarListing", { params: { page: 1, pageSize: 3 } }),
+          api.get("/CarListing", { params: { page: 1, pageSize: 4 } }),
           api.get("/CarImage", { params: { page: 1, pageSize: 1000 } }),
         ]);
         setFeaturedCars(carsRes.data);
@@ -52,36 +51,13 @@ const Home = () => {
     fetchCarsAndImages();
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSlideIndexes((prev) => {
-        const next = { ...prev };
-        featuredCars.forEach((car) => {
-          const images = carImages.filter(
-            (img) => Number(img.carId) === Number(car.id)
-          );
-          if (images.length > 1) {
-            next[car.id] =
-              typeof next[car.id] === "number"
-                ? (next[car.id] + 1) % images.length
-                : 1;
-          }
-        });
-        return next;
-      });
-    }, AUTO_SLIDE_INTERVAL);
-    return () => clearInterval(interval);
-  }, [featuredCars, carImages]);
 
-  const getCarImages = (carId) =>
-    carImages.filter((img) => Number(img.carId) === Number(carId));
 
-  const getCurrentImage = (carId) => {
-    const images = getCarImages(carId);
-    if (!images.length)
-      return "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80";
-    const idx = slideIndexes[carId] || 0;
-    return images[idx % images.length].imageUrl;
+  const getPrimaryImage = (carId) => {
+    const primaryImage = carImages.find(
+      (img) => Number(img.carId) === Number(carId) && img.isPrimary === true
+    );
+    return primaryImage?.imageUrl || "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80";
   };
 
   const handleSearch = (e) => {
@@ -200,6 +176,15 @@ const Home = () => {
               system
             </p>
           </div>
+          <div className="feature-card">
+            <div className="feature-icon">
+              <Search size={32} />
+            </div>
+            <h3>Smart Search</h3>
+            <p>
+              Advanced filtering and search tools to find exactly what you're looking for
+            </p>
+          </div>
         </div>
       </section>
 
@@ -222,7 +207,7 @@ const Home = () => {
         {loading ? (
           <div className="loading-container">
             <div className="loading-grid">
-              {[...Array(3)].map((_, i) => (
+              {[...Array(4)].map((_, i) => (
                 <div key={i} className="car-skeleton">
                   <div className="skeleton-image"></div>
                   <div className="skeleton-content">
@@ -264,7 +249,7 @@ const Home = () => {
                 >
                   <div className="car-image-container">
                     <img
-                      src={getCurrentImage(car.id) || "/placeholder.svg"}
+                      src={getPrimaryImage(car.id)}
                       alt={car.title}
                       className="car-image"
                     />
@@ -279,20 +264,6 @@ const Home = () => {
                     {car.price && (
                       <div className="price-badge">
                         {car.price} {car.currency || ""}
-                      </div>
-                    )}
-
-                    {/* Carousel Indicators */}
-                    {getCarImages(car.id).length > 1 && (
-                      <div className="carousel-indicators">
-                        {getCarImages(car.id).map((_, i) => (
-                          <div
-                            key={i}
-                            className={`indicator ${
-                              (slideIndexes[car.id] || 0) === i ? "active" : ""
-                            }`}
-                          />
-                        ))}
                       </div>
                     )}
                   </div>
@@ -322,8 +293,7 @@ const Home = () => {
 
                     <div className="car-actions">
                       <a
-                        href=""
-                        target="_blank"
+                        href="/"
                         rel="noopener noreferrer"
                         className="action-btn primary"
                       >
