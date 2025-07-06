@@ -1,7 +1,7 @@
-import axios from "axios"
+import axios from "axios";
 
 // API base URL
-const API_BASE_URL = "http://localhost:8888/api"
+const API_BASE_URL = "http://localhost:8888/api";
 
 // Create axios instance
 const api = axios.create({
@@ -9,36 +9,36 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-})
+});
 
 // Request interceptor to add auth token
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("authToken")
+    const token = localStorage.getItem("authToken");
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`
+      config.headers.Authorization = `Bearer ${token}`;
     }
-    return config
+    return config;
   },
   (error) => {
-    return Promise.reject(error)
-  },
-)
+    return Promise.reject(error);
+  }
+);
 
 // Response interceptor for error handling
 api.interceptors.response.use(
   (response) => {
-    return response
+    return response;
   },
   (error) => {
     if (error.response?.status === 401) {
       // Token expired or invalid
-      localStorage.removeItem("authToken")
-      window.location.href = "/login"
+      localStorage.removeItem("authToken");
+      window.location.href = "/login";
     }
-    return Promise.reject(error)
-  },
-)
+    return Promise.reject(error);
+  }
+);
 
-export default api
-export { API_BASE_URL }
+export default api;
+export { API_BASE_URL };

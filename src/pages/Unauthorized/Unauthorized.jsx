@@ -16,9 +16,13 @@ const Unauthorized = () => {
         <h1>Unauthorized</h1>
         <p>You do not have permission to view this page.</p>
         {isAuthenticated ? (
-          <Link to="/" className="unauth-btn">Go Home</Link>
+          <Link to="/" className="unauth-btn">
+            Go Home
+          </Link>
         ) : (
-          <Link to="/login" className="unauth-btn">Login</Link>
+          <Link to="/login" className="unauth-btn">
+            Login
+          </Link>
         )}
       </div>
     </div>

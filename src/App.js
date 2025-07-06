@@ -1,9 +1,9 @@
-import { BrowserRouter as Router } from "react-router-dom"
-import { AuthProvider } from "./contexts/AuthContext"
-import AppRoutes from "./routes/AppRoutes"
-import ScrollToTop from "./components/ScrollToTop"
-import "./App.css"
-import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary"
+import { BrowserRouter as Router } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
+import AppRoutes from "./routes/AppRoutes";
+import ScrollToTop from "./components/ScrollToTop";
+import "./App.css";
+import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 
 function App() {
   return (
@@ -17,7 +17,7 @@ function App() {
         </ErrorBoundary>
       </AuthProvider>
     </Router>
-  )
+  );
 }
 
-export default App
+export default App;

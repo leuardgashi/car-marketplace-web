@@ -1,20 +1,22 @@
-import { Routes, Route } from "react-router-dom"
-import MainLayout from "../layouts/MainLayout/MainLayout"
-import ProtectedRoute from "../components/ProtectedRoute"
+import { Routes, Route } from "react-router-dom";
+import MainLayout from "../layouts/MainLayout/MainLayout";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 // Pages
-import Home from "../pages/Home/Home"
-import Login from "../features/Auth/Login/Login"
-import Register from "../features/Auth/Register/Register"
-import CarList from "../features/Cars/CarList/CarList"
-import CarDetails from "../features/Cars/CarDetails/CarDetails"
-import AddCar from "../features/Cars/AddCar/AddCar"
-import EditCar from "../features/Cars/EditCar/EditCar"
-import UserProfile from "../features/Users/UserProfile/UserProfile"
-import AdminDashboard from "../pages/Admin/AdminDashboard"
-import DealerDashboard from "../pages/Dealer/DealerDashboard"
-import Unauthorized from "../pages/Unauthorized/Unauthorized"
-import NotFound from "../pages/NotFound/NotFound"
+import Home from "../pages/Home/Home";
+import Login from "../features/Auth/Login/Login";
+import Register from "../features/Auth/Register/Register";
+import CarList from "../features/Cars/CarList/CarList";
+import CarDetails from "../features/Cars/CarDetails/CarDetails";
+import AddCar from "../features/Cars/AddCar/AddCar";
+import EditCar from "../features/Cars/EditCar/EditCar";
+import DealerList from "../features/Dealers/DealerList/DealerList";
+import DealerDetails from "../features/Dealers/DealerDetails/DealerDetails";
+import UserProfile from "../features/Users/UserProfile/UserProfile";
+import AdminDashboard from "../pages/Admin/AdminDashboard";
+import DealerDashboard from "../pages/Dealer/DealerDashboard";
+import Unauthorized from "../pages/Unauthorized/Unauthorized";
+import NotFound from "../pages/NotFound/NotFound";
 
 const AppRoutes = () => {
   return (
@@ -48,7 +50,15 @@ const AppRoutes = () => {
         path="/dealers"
         element={
           <MainLayout>
-            <div>Dealers Page</div>
+            <DealerList />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/dealers/:id"
+        element={
+          <MainLayout>
+            <DealerDetails />
           </MainLayout>
         }
       />
@@ -171,7 +181,7 @@ const AppRoutes = () => {
         }
       />
     </Routes>
-  )
-}
+  );
+};
 
-export default AppRoutes
+export default AppRoutes;

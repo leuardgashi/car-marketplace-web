@@ -40,7 +40,6 @@ const CarList = () => {
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
 
-
   useEffect(() => {
     const fetchCarsAndImages = async () => {
       setLoading(true);
@@ -62,13 +61,14 @@ const CarList = () => {
     fetchCarsAndImages();
   }, [page]);
 
-
-
   const getPrimaryImage = (carId) => {
     const primaryImage = carImages.find(
       (img) => Number(img.carId) === Number(carId) && img.isPrimary === true
     );
-    return primaryImage?.imageUrl || "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80";
+    return (
+      primaryImage?.imageUrl ||
+      "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80"
+    );
   };
 
   const handlePrev = () => setPage((p) => Math.max(1, p - 1));

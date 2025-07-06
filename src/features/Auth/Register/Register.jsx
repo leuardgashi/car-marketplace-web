@@ -43,7 +43,7 @@ const Register = () => {
             id="name"
             type="text"
             value={name}
-            onChange={e => setName(e.target.value)}
+            onChange={(e) => setName(e.target.value)}
             required
             autoFocus
             autoComplete="name"
@@ -56,7 +56,7 @@ const Register = () => {
             id="email"
             type="email"
             value={email}
-            onChange={e => setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
             placeholder="you@email.com"
@@ -69,7 +69,7 @@ const Register = () => {
               id="password"
               type={showPassword ? "text" : "password"}
               value={password}
-              onChange={e => setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="new-password"
               placeholder="Create a password"
@@ -77,7 +77,7 @@ const Register = () => {
             <button
               type="button"
               className="auth-toggle"
-              onClick={() => setShowPassword(s => !s)}
+              onClick={() => setShowPassword((s) => !s)}
               tabIndex={-1}
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
@@ -91,7 +91,7 @@ const Register = () => {
             id="confirmPassword"
             type={showPassword ? "text" : "password"}
             value={confirmPassword}
-            onChange={e => setConfirmPassword(e.target.value)}
+            onChange={(e) => setConfirmPassword(e.target.value)}
             required
             autoComplete="new-password"
             placeholder="Repeat your password"

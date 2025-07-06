@@ -15,8 +15,6 @@ import { Link } from "react-router-dom";
 import api from "../../services/Api";
 import "./Home.css";
 
-
-
 const Home = () => {
   const [animateHero, setAnimateHero] = useState(false);
   const [animateCars, setAnimateCars] = useState(false);
@@ -51,13 +49,14 @@ const Home = () => {
     fetchCarsAndImages();
   }, []);
 
-
-
   const getPrimaryImage = (carId) => {
     const primaryImage = carImages.find(
       (img) => Number(img.carId) === Number(carId) && img.isPrimary === true
     );
-    return primaryImage?.imageUrl || "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80";
+    return (
+      primaryImage?.imageUrl ||
+      "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80"
+    );
   };
 
   const handleSearch = (e) => {
@@ -182,7 +181,8 @@ const Home = () => {
             </div>
             <h3>Smart Search</h3>
             <p>
-              Advanced filtering and search tools to find exactly what you're looking for
+              Advanced filtering and search tools to find exactly what you're
+              looking for
             </p>
           </div>
         </div>

@@ -3,7 +3,7 @@ export const API_CONFIG = {
   BASE_URL: "http://localhost:8888/api",
   TIMEOUT: 10000, // 10 seconds
   RETRY_ATTEMPTS: 3,
-}
+};
 
 // API Endpoints
 export const API_ENDPOINTS = {
@@ -39,7 +39,7 @@ export const API_ENDPOINTS = {
   ADMIN_LISTINGS: "/Admin/Listings",
   ADMIN_DEALERS: "/Admin/Dealers",
   ADMIN_REVIEWS: "/Admin/Reviews",
-}
+};
 
 // Role Configuration
 export const ROLES = {
@@ -47,13 +47,13 @@ export const ROLES = {
   USER: "user",
   DEALER: "dealer",
   GUEST: "guest",
-}
+};
 
 export const ROLE_IDS = {
   ADMIN: 1,
   USER: 2,
-  DEALER: 3
-}
+  DEALER: 3,
+};
 
 // Error Messages
 export const ERROR_MESSAGES = {
@@ -62,7 +62,7 @@ export const ERROR_MESSAGES = {
   UNAUTHORIZED: "You are not authorized to perform this action.",
   VALIDATION_ERROR: "Please check your input and try again.",
   GENERIC_ERROR: "Something went wrong. Please try again.",
-}
+};
 
 // Success Messages
 export const SUCCESS_MESSAGES = {
@@ -72,4 +72,4 @@ export const SUCCESS_MESSAGES = {
   CAR_ADDED: "Car listing added successfully!",
   CAR_UPDATED: "Car listing updated successfully!",
   CAR_DELETED: "Car listing deleted successfully!",
-}
+};

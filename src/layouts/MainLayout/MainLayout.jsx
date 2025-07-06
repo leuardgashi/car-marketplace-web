@@ -1,6 +1,6 @@
-import Navbar from "../../components/Navbar/Navbar"
-import Footer from "../../components/Footer/Footer"
-import "./MainLayout.css"
+import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/Footer";
+import "./MainLayout.css";
 
 const MainLayout = ({ children }) => {
   return (
@@ -9,7 +9,7 @@ const MainLayout = ({ children }) => {
       <main className="main-content">{children}</main>
       <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default MainLayout
+export default MainLayout;

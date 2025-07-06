@@ -8,8 +8,8 @@
 }
 
 .notfound-card {
-  background: rgba(255,255,255,0.85);
-  box-shadow: 0 4px 24px rgba(218,16,16,0.10);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 24px rgba(218, 16, 16, 0.1);
   border-radius: 1.5rem;
   padding: 2.5rem 2rem 2rem 2rem;
   text-align: center;
@@ -44,7 +44,7 @@
   font-weight: 700;
   font-size: 1rem;
   transition: background 0.2s, color 0.2s;
-  box-shadow: 0 2px 8px rgba(218,16,16,0.08);
+  box-shadow: 0 2px 8px rgba(218, 16, 16, 0.08);
 }
 .notfound-btn:hover {
   background: #111;
@@ -73,16 +73,30 @@
   animation: popIn404 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 }
 @keyframes popIn404 {
-  0% { transform: scale(0.7) rotate(-8deg); opacity: 0; }
-  60% { transform: scale(1.05) rotate(2deg); opacity: 1; }
-  80% { transform: scale(0.97) rotate(-2deg); }
-  100% { transform: scale(1) rotate(0); }
+  0% {
+    transform: scale(0.7) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05) rotate(2deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.97) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
 }
 
 .animate-bounce {
   animation: bounce404 1.2s infinite alternate cubic-bezier(0.23, 1, 0.32, 1);
 }
 @keyframes bounce404 {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-18px); }
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-18px);
+  }
 }

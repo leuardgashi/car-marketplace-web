@@ -5,7 +5,6 @@ import RoleBasedComponent from "../../components/RoleBasedComponent";
 import "./AdminLayout.css";
 
 const AdminLayout = ({ children }) => {
-
   return (
     <div>
       <h1>AdminLayout</h1>
