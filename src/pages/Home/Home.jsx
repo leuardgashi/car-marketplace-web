@@ -11,6 +11,7 @@ import {
   Shield,
   Award,
 } from "lucide-react";
+import { BiError } from "react-icons/bi";
 import { Link } from "react-router-dom";
 import api from "../../services/Api";
 import "./Home.css";
@@ -35,7 +36,7 @@ const Home = () => {
       setError(null);
       try {
         const [carsRes, imagesRes] = await Promise.all([
-          api.get("/CarListing", { params: { page: 1, pageSize: 4 } }),
+          api.get("/CarListing", { params: { page: 1, pageSize: 6 } }),
           api.get("/CarImage", { params: { page: 1, pageSize: 1000 } }),
         ]);
         setFeaturedCars(carsRes.data);
@@ -226,6 +227,7 @@ const Home = () => {
         ) : error ? (
           <div className="error-container">
             <div className="error-content">
+              <BiError size={48} />
               <h3>Unable to load featured cars</h3>
               <p>{error}</p>
             </div>

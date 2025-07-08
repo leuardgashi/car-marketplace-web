@@ -8,6 +8,7 @@ import {
   Car,
   MapPin,
 } from "lucide-react";
+import { BiError } from "react-icons/bi";
 import { Link } from "react-router-dom";
 import api from "../../../services/Api";
 import "./CarList.css";
@@ -90,7 +91,7 @@ const CarList = () => {
         <LoadingSkeleton />
       ) : error ? (
         <div className="error-state">
-          <div className="error-icon">⚠️</div>
+          <div className="error-icon"><BiError/></div>
           <h3>Oops! Something went wrong</h3>
           <p>{error}</p>
         </div>
