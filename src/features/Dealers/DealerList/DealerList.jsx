@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react"
-import { Link } from "react-router-dom"
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   FiPhone,
   FiGlobe,
@@ -9,20 +9,23 @@ import {
   FiMapPin,
   FiUsers,
   FiStar,
-} from "react-icons/fi"
+} from "react-icons/fi";
 import { FaCar } from "react-icons/fa";
 import { BiError } from "react-icons/bi";
-import api, { API_BASE_URL } from "../../../services/Api"
-import "./DealerList.css"
+import api, { API_BASE_URL } from "../../../services/Api";
+import "./DealerList.css";
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 8;
 
 const getDealerImageUrl = (dealerImage) => {
-  if (!dealerImage) return "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80"
-  if (dealerImage.startsWith("http")) return dealerImage
-  const cleanPath = dealerImage.startsWith("/") ? dealerImage.slice(1) : dealerImage
-  return `${API_BASE_URL.replace(/\/$/, "")}/${cleanPath}`
-}
+  if (!dealerImage)
+    return "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80";
+  if (dealerImage.startsWith("http")) return dealerImage;
+  const cleanPath = dealerImage.startsWith("/")
+    ? dealerImage.slice(1)
+    : dealerImage;
+  return `${API_BASE_URL.replace(/\/$/, "")}/${cleanPath}`;
+};
 
 const LoadingSkeleton = () => (
   <div className="dealer-grid">
@@ -41,32 +44,34 @@ const LoadingSkeleton = () => (
       </div>
     ))}
   </div>
-)
+);
 
 const DealerList = () => {
-  const [dealers, setDealers] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const [page, setPage] = useState(1)
+  const [dealers, setDealers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     const fetchDealers = async () => {
-      setLoading(true)
-      setError(null)
+      setLoading(true);
+      setError(null);
       try {
-        const res = await api.get("/Dealer", { params: { page, pageSize: PAGE_SIZE } })
-        setDealers(res.data)
+        const res = await api.get("/Dealer", {
+          params: { page, pageSize: PAGE_SIZE },
+        });
+        setDealers(res.data);
       } catch (err) {
-        setError("Failed to load dealers.")
+        setError("Failed to load dealers.");
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
-    fetchDealers()
-  }, [page])
+    };
+    fetchDealers();
+  }, [page]);
 
-  const handlePrev = () => setPage((p) => Math.max(1, p - 1))
-  const handleNext = () => setPage((p) => p + 1)
+  const handlePrev = () => setPage((p) => Math.max(1, p - 1));
+  const handleNext = () => setPage((p) => p + 1);
 
   return (
     <div className="dealer-list-container">
@@ -92,7 +97,8 @@ const DealerList = () => {
           </h1>
 
           <p className="dealer-hero-subtitle">
-            Connect with trusted professionals and discover exceptional vehicles from verified dealerships
+            Connect with trusted professionals and discover exceptional vehicles
+            from verified dealerships
           </p>
 
           <div className="dealer-hero-stats">
@@ -125,7 +131,10 @@ const DealerList = () => {
             </div>
             <h3>Oops! Something went wrong</h3>
             <p>{error}</p>
-            <button onClick={() => window.location.reload()} className="dealer-retry-btn">
+            <button
+              onClick={() => window.location.reload()}
+              className="dealer-retry-btn"
+            >
               Try Again
             </button>
           </div>
@@ -142,10 +151,17 @@ const DealerList = () => {
                 </div>
               ) : (
                 dealers.map((dealer, idx) => (
-                  <div key={dealer.id} className="dealer-card" style={{ animationDelay: `${idx * 0.1}s` }}>
+                  <div
+                    key={dealer.id}
+                    className="dealer-card"
+                    style={{ animationDelay: `${idx * 0.1}s` }}
+                  >
                     <div className="dealer-image-container">
                       <img
-                        src={getDealerImageUrl(dealer.dealerImage) || "/placeholder.svg"}
+                        src={
+                          getDealerImageUrl(dealer.dealerImage) ||
+                          "/placeholder.svg"
+                        }
                         alt={dealer.companyName}
                         className="dealer-image"
                       />
@@ -157,7 +173,11 @@ const DealerList = () => {
                                 <FiStar
                                   key={i}
                                   size={14}
-                                  className={i < 4 ? "dealer-star-filled" : "dealer-star-empty"}
+                                  className={
+                                    i < 4
+                                      ? "dealer-star-filled"
+                                      : "dealer-star-empty"
+                                  }
                                 />
                               ))}
                             </div>
@@ -175,7 +195,9 @@ const DealerList = () => {
 
                     <div className="dealer-content">
                       <div className="dealer-header">
-                        <h3 className="dealer-title">{dealer.companyName || "Unnamed Dealer"}</h3>
+                        <h3 className="dealer-title">
+                          {dealer.companyName || "Unnamed Dealer"}
+                        </h3>
                         <div className="dealer-stats">
                           <div className="dealer-stat-badge">
                             <FaCar size={14} />
@@ -203,14 +225,20 @@ const DealerList = () => {
                       </div>
 
                       <div className="dealer-actions">
-                        <Link to={`/dealers/${dealer.id}`} className="dealer-action-btn primary">
+                        <Link
+                          to={`/dealers/${dealer.id}`}
+                          className="dealer-action-btn primary"
+                        >
                           <FiEye size={16} />
                           View Details
                         </Link>
 
                         <div className="dealer-secondary-actions">
                           {dealer.phoneNumber && (
-                            <a href={`tel:${dealer.phoneNumber}`} className="dealer-action-btn secondary">
+                            <a
+                              href={`tel:${dealer.phoneNumber}`}
+                              className="dealer-action-btn secondary"
+                            >
                               <FiPhone size={16} />
                             </a>
                           )}
@@ -234,7 +262,11 @@ const DealerList = () => {
 
             {/* Pagination */}
             <div className="dealer-pagination">
-              <button onClick={handlePrev} disabled={page === 1} className="dealer-pagination-btn">
+              <button
+                onClick={handlePrev}
+                disabled={page === 1}
+                className="dealer-pagination-btn"
+              >
                 <FiChevronLeft size={20} />
                 Previous
               </button>
@@ -244,7 +276,11 @@ const DealerList = () => {
                 <span className="dealer-page-label">of many</span>
               </div>
 
-              <button onClick={handleNext} disabled={dealers.length < PAGE_SIZE} className="dealer-pagination-btn">
+              <button
+                onClick={handleNext}
+                disabled={dealers.length < PAGE_SIZE}
+                className="dealer-pagination-btn"
+              >
                 Next
                 <FiChevronRight size={20} />
               </button>
@@ -253,7 +289,7 @@ const DealerList = () => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DealerList
+export default DealerList;
