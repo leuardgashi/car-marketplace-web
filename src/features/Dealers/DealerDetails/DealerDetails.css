@@ -704,7 +704,7 @@
   }
 
   .back-btn-hero {
-    top: 80px; /* Position below navbar */
+    top: 10px; /* Position below navbar */
     left: 1rem;
     padding: 0.5rem 1rem;
     font-size: 0.85rem;
@@ -1032,7 +1032,7 @@
   }
 
   .back-btn-hero {
-    top: 110px; /* Ensure it's always visible */
+    top: 10px; /* Ensure it's always visible */
   }
 
   .dealer-name {
