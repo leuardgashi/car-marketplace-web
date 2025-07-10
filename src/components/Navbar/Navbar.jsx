@@ -44,18 +44,22 @@ const Navbar = () => {
         ))}
         {role === "admin" && (
           <Link
-            to="/admin"
-            className={location.pathname === "/admin" ? "active-link" : ""}
+            to="/admin/dashboard"
+            className={
+              location.pathname === "/admin/dashboard" ? "active-link" : ""
+            }
           >
             Admin
           </Link>
         )}
         {role === "dealer" && (
           <Link
-            to="/dealer"
-            className={location.pathname === "/dealer" ? "active-link" : ""}
+            to="/dealer/dashboard"
+            className={
+              location.pathname === "/dealer/dashboard" ? "active-link" : ""
+            }
           >
-            Dealer
+            Dealer Dashboard
           </Link>
         )}
         {isAuthenticated ? (
