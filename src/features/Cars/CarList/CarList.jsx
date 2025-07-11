@@ -8,6 +8,7 @@ import {
   Car,
   MapPin,
 } from "lucide-react";
+import { FaCar } from "react-icons/fa";
 import { BiError } from "react-icons/bi";
 import { Link } from "react-router-dom";
 import api from "../../../services/Api";
@@ -16,17 +17,17 @@ import "./CarList.css";
 const PAGE_SIZE = 9;
 
 const LoadingSkeleton = () => (
-  <div className="car-grid">
+  <div className="car-list-grid">
     {[...Array(6)].map((_, i) => (
-      <div key={i} className="car-card-skeleton">
-        <div className="skeleton-image"></div>
-        <div className="skeleton-content">
-          <div className="skeleton-title"></div>
-          <div className="skeleton-text"></div>
-          <div className="skeleton-text short"></div>
-          <div className="skeleton-buttons">
-            <div className="skeleton-button"></div>
-            <div className="skeleton-button"></div>
+      <div key={i} className="car-list-card-skeleton">
+        <div className="car-list-skeleton-image"></div>
+        <div className="car-list-skeleton-content">
+          <div className="car-list-skeleton-title"></div>
+          <div className="car-list-skeleton-text"></div>
+          <div className="car-list-skeleton-text short"></div>
+          <div className="car-list-skeleton-buttons">
+            <div className="car-list-skeleton-button"></div>
+            <div className="car-list-skeleton-button"></div>
           </div>
         </div>
       </div>
@@ -90,8 +91,8 @@ const CarList = () => {
       {loading ? (
         <LoadingSkeleton />
       ) : error ? (
-        <div className="error-state">
-          <div className="error-icon">
+        <div className="car-list-error-state">
+          <div className="car-list-error-icon">
             <BiError />
           </div>
           <h3>Oops! Something went wrong</h3>
@@ -99,10 +100,12 @@ const CarList = () => {
         </div>
       ) : (
         <>
-          <div className="car-grid">
+          <div className="car-list-grid">
             {cars.length === 0 ? (
-              <div className="empty-state">
-                <div className="empty-icon">🚗</div>
+              <div className="car-list-empty-state">
+                <div className="car-list-empty-icon">
+                  <FaCar />
+                </div>
                 <h3>No cars available</h3>
                 <p>Check back soon for new arrivals</p>
               </div>
@@ -110,35 +113,35 @@ const CarList = () => {
               cars.map((car, idx) => (
                 <div
                   key={car.id}
-                  className="car-card"
+                  className="car-list-card"
                   style={{ animationDelay: `${idx * 0.1}s` }}
                 >
-                  <div className="car-image-container">
+                  <div className="car-list-image-container">
                     <img
                       src={getPrimaryImage(car.id)}
                       alt={car.title}
-                      className="car-image"
+                      className="car-list-image"
                     />
 
                     {/* Year badge */}
-                    <div className="year-badge">
+                    <div className="car-list-year-badge">
                       <Calendar size={14} />
                       {car.manufactureYear || "-"}
                     </div>
 
                     {/* Price tag */}
                     {car.price && (
-                      <div className="price-tag">
+                      <div className="car-list-price-tag">
                         {car.price} {car.currency || ""}
                       </div>
                     )}
                   </div>
 
-                  <div className="car-content">
-                    <h3 className="car-title">{car.title}</h3>
+                  <div className="car-list-content">
+                    <h3 className="car-list-title">{car.title}</h3>
 
-                    <div className="car-specs">
-                      <div className="spec-item">
+                    <div className="car-list-specs">
+                      <div className="car-list-spec-item">
                         <Car size={16} />
                         <span>
                           {car.mileageKm
@@ -146,29 +149,29 @@ const CarList = () => {
                             : "Mileage N/A"}
                         </span>
                       </div>
-                      <div className="spec-item">
+                      <div className="car-list-spec-item">
                         <MapPin size={16} />
                         <span>Available</span>
                       </div>
                     </div>
 
-                    <p className="car-description">
+                    <p className="car-list-description">
                       {car.description?.slice(0, 80)}
                       {car.description?.length > 80 ? "..." : ""}
                     </p>
 
-                    <div className="car-actions">
+                    <div className="car-list-actions">
                       <a
                         href="/"
                         rel="noopener noreferrer"
-                        className="action-btn primary"
+                        className="car-list-action-btn primary"
                       >
                         <Phone size={18} />
                         Contact
                       </a>
                       <Link
                         to={`/cars/${car.id}`}
-                        className="action-btn secondary"
+                        className="car-list-action-btn secondary"
                       >
                         <Eye size={18} />
                         Details
@@ -180,25 +183,25 @@ const CarList = () => {
             )}
           </div>
 
-          <div className="pagination">
+          <div className="car-list-pagination">
             <button
               onClick={handlePrev}
               disabled={page === 1}
-              className="pagination-btn"
+              className="car-list-pagination-btn"
             >
               <ChevronLeft size={20} />
               Previous
             </button>
 
-            <div className="page-info">
-              <span className="page-number">{page}</span>
-              <span className="page-label">of many</span>
+            <div className="car-list-page-info">
+              <span className="car-list-page-number">{page}</span>
+              <span className="car-list-page-label">of many</span>
             </div>
 
             <button
               onClick={handleNext}
               disabled={cars.length < PAGE_SIZE}
-              className="pagination-btn"
+              className="car-list-pagination-btn"
             >
               Next
               <ChevronRight size={20} />

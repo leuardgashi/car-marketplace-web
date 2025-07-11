@@ -28,17 +28,17 @@ const getDealerImageUrl = (dealerImage) => {
 };
 
 const LoadingSkeleton = () => (
-  <div className="dealer-grid">
+  <div className="dealer-list-grid">
     {[...Array(6)].map((_, i) => (
-      <div key={i} className="dealer-card-skeleton">
-        <div className="dealer-skeleton-image"></div>
-        <div className="dealer-skeleton-content">
-          <div className="dealer-skeleton-title"></div>
-          <div className="dealer-skeleton-text"></div>
-          <div className="dealer-skeleton-text short"></div>
-          <div className="dealer-skeleton-buttons">
-            <div className="dealer-skeleton-button"></div>
-            <div className="dealer-skeleton-button"></div>
+      <div key={i} className="dealer-list-card-skeleton">
+        <div className="dealer-list-skeleton-image"></div>
+        <div className="dealer-list-skeleton-content">
+          <div className="dealer-list-skeleton-title"></div>
+          <div className="dealer-list-skeleton-text"></div>
+          <div className="dealer-list-skeleton-text short"></div>
+          <div className="dealer-list-skeleton-buttons">
+            <div className="dealer-list-skeleton-button"></div>
+            <div className="dealer-list-skeleton-button"></div>
           </div>
         </div>
       </div>
@@ -74,76 +74,76 @@ const DealerList = () => {
   const handleNext = () => setPage((p) => p + 1);
 
   return (
-    <div className="dealer-list-container">
+    <div className="dealer-list-page">
       {/* Hero Header */}
-      <div className="dealer-hero-header">
-        <div className="dealer-hero-background">
-          <div className="dealer-floating-elements">
-            <div className="dealer-floating-circle dealer-circle-1"></div>
-            <div className="dealer-floating-circle dealer-circle-2"></div>
-            <div className="dealer-floating-circle dealer-circle-3"></div>
+      <div className="dealer-list-hero-header">
+        <div className="dealer-list-hero-background">
+          <div className="dealer-list-floating-elements">
+            <div className="dealer-list-floating-circle dealer-list-circle-1"></div>
+            <div className="dealer-list-floating-circle dealer-list-circle-2"></div>
+            <div className="dealer-list-floating-circle dealer-list-circle-3"></div>
           </div>
         </div>
 
-        <div className="dealer-hero-content">
-          <div className="dealer-hero-badge">
+        <div className="dealer-list-hero-content">
+          <div className="dealer-list-hero-badge">
             <FiStar size={16} />
             <span>Verified Dealerships</span>
           </div>
 
-          <h1 className="dealer-hero-title">
+          <h1 className="dealer-list-hero-title">
             Premium Car
-            <span className="dealer-title-gradient"> Dealers</span>
+            <span className="dealer-list-title-gradient"> Dealers</span>
           </h1>
 
-          <p className="dealer-hero-subtitle">
+          <p className="dealer-list-hero-subtitle">
             Connect with trusted professionals and discover exceptional vehicles
             from verified dealerships
           </p>
 
-          <div className="dealer-hero-stats">
-            <div className="dealer-stat-item">
-              <div className="dealer-stat-number">50+</div>
-              <div className="dealer-stat-label">Verified Dealers</div>
+          <div className="dealer-list-hero-stats">
+            <div className="dealer-list-stat-item">
+              <div className="dealer-list-stat-number">50+</div>
+              <div className="dealer-list-stat-label">Verified Dealers</div>
             </div>
-            <div className="dealer-stat-divider"></div>
-            <div className="dealer-stat-item">
-              <div className="dealer-stat-number">1000+</div>
-              <div className="dealer-stat-label">Premium Cars</div>
+            <div className="dealer-list-stat-divider"></div>
+            <div className="dealer-list-stat-item">
+              <div className="dealer-list-stat-number">1000+</div>
+              <div className="dealer-list-stat-label">Premium Cars</div>
             </div>
-            <div className="dealer-stat-divider"></div>
-            <div className="dealer-stat-item">
-              <div className="dealer-stat-number">24/7</div>
-              <div className="dealer-stat-label">Support</div>
+            <div className="dealer-list-stat-divider"></div>
+            <div className="dealer-list-stat-item">
+              <div className="dealer-list-stat-number">24/7</div>
+              <div className="dealer-list-stat-label">Support</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="dealer-main-content">
+      <div className="dealer-list-main-content">
         {loading ? (
           <LoadingSkeleton />
         ) : error ? (
-          <div className="dealer-error-state">
-            <div className="dealer-error-icon">
+          <div className="dealer-list-error-state">
+            <div className="dealer-list-error-icon">
               <BiError size={48} />
             </div>
             <h3>Oops! Something went wrong</h3>
             <p>{error}</p>
             <button
               onClick={() => window.location.reload()}
-              className="dealer-retry-btn"
+              className="dealer-list-retry-btn"
             >
               Try Again
             </button>
           </div>
         ) : (
           <>
-            <div className="dealer-grid">
+            <div className="dealer-list-grid">
               {dealers.length === 0 ? (
-                <div className="dealer-empty-state">
-                  <div className="dealer-empty-icon">
+                <div className="dealer-list-empty-state">
+                  <div className="dealer-list-empty-icon">
                     <FiUsers size={48} />
                   </div>
                   <h3>No dealers available</h3>
@@ -153,91 +153,91 @@ const DealerList = () => {
                 dealers.map((dealer, idx) => (
                   <div
                     key={dealer.id}
-                    className="dealer-card"
+                    className="dealer-list-card"
                     style={{ animationDelay: `${idx * 0.1}s` }}
                   >
-                    <div className="dealer-image-container">
+                    <div className="dealer-list-image-container">
                       <img
                         src={
                           getDealerImageUrl(dealer.dealerImage) ||
                           "/placeholder.svg"
                         }
                         alt={dealer.companyName}
-                        className="dealer-image"
+                        className="dealer-list-image"
                       />
-                      <div className="dealer-image-overlay">
-                        <div className="dealer-overlay-content">
-                          <div className="dealer-rating">
-                            <div className="dealer-rating-stars">
+                      <div className="dealer-list-image-overlay">
+                        <div className="dealer-list-overlay-content">
+                          <div className="dealer-list-rating">
+                            <div className="dealer-list-rating-stars">
                               {[...Array(5)].map((_, i) => (
                                 <FiStar
                                   key={i}
                                   size={14}
                                   className={
                                     i < 4
-                                      ? "dealer-star-filled"
-                                      : "dealer-star-empty"
+                                      ? "dealer-list-star-filled"
+                                      : "dealer-list-star-empty"
                                   }
                                 />
                               ))}
                             </div>
-                            <span className="dealer-rating-text">4.8</span>
+                            <span className="dealer-list-rating-text">4.8</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Status Badge */}
-                      <div className="dealer-status-badge verified">
+                      <div className="dealer-list-status-badge dealer-list-status-badge-verified">
                         <FiStar size={12} />
                         Verified
                       </div>
                     </div>
 
-                    <div className="dealer-content">
-                      <div className="dealer-header">
-                        <h3 className="dealer-title">
+                    <div className="dealer-list-content">
+                      <div className="dealer-list-header">
+                        <h3 className="dealer-list-title">
                           {dealer.companyName || "Unnamed Dealer"}
                         </h3>
-                        <div className="dealer-stats">
-                          <div className="dealer-stat-badge">
+                        <div className="dealer-list-stats">
+                          <div className="dealer-list-stat-badge">
                             <FaCar size={14} />
                             <span>25+ Cars</span>
                           </div>
                         </div>
                       </div>
 
-                      <p className="dealer-description">
+                      <p className="dealer-list-description">
                         {dealer.description?.slice(0, 100)}
                         {dealer.description?.length > 100 ? "..." : ""}
                       </p>
 
-                      <div className="dealer-info">
+                      <div className="dealer-list-info">
                         {dealer.phoneNumber && (
-                          <div className="dealer-info-item">
+                          <div className="dealer-list-info-item">
                             <FiPhone size={14} />
                             <span>{dealer.phoneNumber}</span>
                           </div>
                         )}
-                        <div className="dealer-info-item">
+                        <div className="dealer-list-info-item">
                           <FiMapPin size={14} />
                           <span>Available Now</span>
                         </div>
                       </div>
 
-                      <div className="dealer-actions">
+                      <div className="dealer-list-actions">
                         <Link
                           to={`/dealers/${dealer.id}`}
-                          className="dealer-action-btn primary"
+                          className="dealer-list-action-btn primary"
                         >
                           <FiEye size={16} />
                           View Details
                         </Link>
 
-                        <div className="dealer-secondary-actions">
+                        <div className="dealer-list-secondary-actions">
                           {dealer.phoneNumber && (
                             <a
                               href={`tel:${dealer.phoneNumber}`}
-                              className="dealer-action-btn secondary"
+                              className="dealer-list-action-btn secondary"
                             >
                               <FiPhone size={16} />
                             </a>
@@ -247,7 +247,7 @@ const DealerList = () => {
                               href={dealer.website}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="dealer-action-btn secondary"
+                              className="dealer-list-action-btn secondary"
                             >
                               <FiGlobe size={16} />
                             </a>
@@ -261,25 +261,25 @@ const DealerList = () => {
             </div>
 
             {/* Pagination */}
-            <div className="dealer-pagination">
+            <div className="dealer-list-pagination">
               <button
                 onClick={handlePrev}
                 disabled={page === 1}
-                className="dealer-pagination-btn"
+                className="dealer-list-pagination-btn"
               >
                 <FiChevronLeft size={20} />
                 Previous
               </button>
 
-              <div className="dealer-page-info">
-                <span className="dealer-page-number">{page}</span>
-                <span className="dealer-page-label">of many</span>
+              <div className="dealer-list-page-info">
+                <span className="dealer-list-page-number">{page}</span>
+                <span className="dealer-list-page-label">of many</span>
               </div>
 
               <button
                 onClick={handleNext}
                 disabled={dealers.length < PAGE_SIZE}
-                className="dealer-pagination-btn"
+                className="dealer-list-pagination-btn"
               >
                 Next
                 <FiChevronRight size={20} />

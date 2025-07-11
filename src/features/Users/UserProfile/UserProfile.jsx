@@ -128,10 +128,12 @@ const UserProfile = () => {
 
   if (loading) {
     return (
-      <div className="user-profile">
-        <div className="loading-container">
-          <div className="loading-spinner"></div>
-          <div className="loading-text">Loading your profile...</div>
+      <div className="user-profile-page">
+        <div className="user-profile-loading-container">
+          <div className="user-profile-loading-spinner"></div>
+          <div className="user-profile-loading-text">
+            Loading your profile...
+          </div>
         </div>
       </div>
     );
@@ -139,10 +141,10 @@ const UserProfile = () => {
 
   if (error) {
     return (
-      <div className="user-profile">
-        <div className="error-container">
-          <FiXCircle className="error-icon" />
-          <div className="error-text">{error}</div>
+      <div className="user-profile-page">
+        <div className="user-profile-error-container">
+          <FiXCircle className="user-profile-error-icon" />
+          <div className="user-profile-error-text">{error}</div>
         </div>
       </div>
     );
@@ -151,12 +153,14 @@ const UserProfile = () => {
   if (!profile) return null;
 
   return (
-    <div className="user-profile">
+    <div className="user-profile-page">
       {/* Profile Header */}
-      <div className="profile-header">
-        <div className="profile-avatar">{getInitials(profile.fullName)}</div>
+      <div className="user-profile-header">
+        <div className="user-profile-avatar">
+          {getInitials(profile.fullName)}
+        </div>
         <h2>{profile.fullName || "User Profile"}</h2>
-        <div className="profile-subtitle">
+        <div className="user-profile-subtitle">
           {ROLE_MAP[profile.roleId] || "User"} • Member since{" "}
           {profile.createdAt
             ? new Date(profile.createdAt).getFullYear()
@@ -165,16 +169,16 @@ const UserProfile = () => {
       </div>
 
       {/* Profile Content */}
-      <div className="profile-content">
-        {success && <div className="success-msg">{success}</div>}
-        {error && <div className="error-msg">{error}</div>}
+      <div className="user-profile-content">
+        {success && <div className="user-profile-success-msg">{success}</div>}
+        {error && <div className="user-profile-error-msg">{error}</div>}
 
         {editMode ? (
-          <form className="profile-form" onSubmit={handleSubmit}>
-            <div className="form-grid">
-              <div className="form-field">
-                <label className="field-label">
-                  <FiUser className="field-icon" />
+          <form className="user-profile-form" onSubmit={handleSubmit}>
+            <div className="user-profile-form-grid">
+              <div className="user-profile-form-field">
+                <label className="user-profile-field-label">
+                  <FiUser className="user-profile-field-icon" />
                   Full Name
                 </label>
                 <input
@@ -184,14 +188,14 @@ const UserProfile = () => {
                   onChange={handleChange}
                   disabled={saving}
                   required
-                  className="form-input"
+                  className="user-profile-form-input"
                   placeholder="Enter your full name"
                 />
               </div>
 
-              <div className="form-field">
-                <label className="field-label">
-                  <FiMail className="field-icon" />
+              <div className="user-profile-form-field">
+                <label className="user-profile-field-label">
+                  <FiMail className="user-profile-field-icon" />
                   Email Address
                 </label>
                 <input
@@ -201,14 +205,14 @@ const UserProfile = () => {
                   onChange={handleChange}
                   disabled={saving}
                   required
-                  className="form-input"
+                  className="user-profile-form-input"
                   placeholder="Enter your email"
                 />
               </div>
 
-              <div className="form-field">
-                <label className="field-label">
-                  <FiPhone className="field-icon" />
+              <div className="user-profile-form-field">
+                <label className="user-profile-field-label">
+                  <FiPhone className="user-profile-field-icon" />
                   Phone Number
                 </label>
                 <input
@@ -217,14 +221,14 @@ const UserProfile = () => {
                   value={form.phoneNumber}
                   onChange={handleChange}
                   disabled={saving}
-                  className="form-input"
+                  className="user-profile-form-input"
                   placeholder="Enter your phone number"
                 />
               </div>
 
-              <div className="form-field">
-                <label className="field-label">
-                  <FiShield className="field-icon" />
+              <div className="user-profile-form-field">
+                <label className="user-profile-field-label">
+                  <FiShield className="user-profile-field-icon" />
                   Role
                 </label>
                 <select
@@ -232,7 +236,7 @@ const UserProfile = () => {
                   value={form.roleId}
                   onChange={handleChange}
                   disabled={saving}
-                  className="form-select"
+                  className="user-profile-form-select"
                 >
                   {ROLE_OPTIONS.map((role) => (
                     <option key={role.value} value={role.value}>
@@ -242,9 +246,9 @@ const UserProfile = () => {
                 </select>
               </div>
 
-              <div className="form-field full-width">
-                <label className="field-label">
-                  <FiLock className="field-icon" />
+              <div className="user-profile-form-field full-width">
+                <label className="user-profile-field-label">
+                  <FiLock className="user-profile-field-icon" />
                   New Password
                 </label>
                 <input
@@ -253,35 +257,38 @@ const UserProfile = () => {
                   value={form.password}
                   onChange={handleChange}
                   disabled={saving}
-                  className="form-input"
+                  className="user-profile-form-input"
                   placeholder="Leave blank to keep current password"
                 />
               </div>
 
-              <div className="form-field full-width">
-                <div className="checkbox-field">
+              <div className="user-profile-form-field full-width">
+                <div className="user-profile-checkbox-field">
                   <input
                     type="checkbox"
                     name="isActive"
                     checked={form.isActive}
                     onChange={handleChange}
                     disabled={saving}
-                    className="checkbox-input"
+                    className="user-profile-checkbox-input"
                     id="isActive"
                   />
-                  <label htmlFor="isActive" className="checkbox-label">
+                  <label
+                    htmlFor="isActive"
+                    className="user-profile-checkbox-label"
+                  >
                     Account is active and can access the system
                   </label>
                 </div>
               </div>
             </div>
 
-            <div className="profile-actions">
+            <div className="user-profile-actions">
               <button
                 type="button"
                 onClick={handleCancel}
                 disabled={saving}
-                className="action-btn btn-secondary"
+                className="user-profile-action-btn user-profile-btn-secondary"
               >
                 <FiX />
                 Cancel
@@ -289,7 +296,7 @@ const UserProfile = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="action-btn btn-success"
+                className="user-profile-action-btn user-profile-btn-success"
               >
                 <FiSave />
                 {saving ? "Saving..." : "Save Changes"}
@@ -297,61 +304,61 @@ const UserProfile = () => {
             </div>
           </form>
         ) : (
-          <div className="profile-display">
-            <div className="info-grid">
-              <div className="info-card">
-                <div className="info-label">
+          <div className="user-profile-display">
+            <div className="user-profile-info-grid">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiUser />
                   Full Name
                 </div>
-                <div className="info-value">
+                <div className="user-profile-info-value">
                   {profile.fullName || "Not provided"}
                 </div>
               </div>
 
-              <div className="info-card">
-                <div className="info-label">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiMail />
                   Email Address
                 </div>
-                <div className="info-value">
+                <div className="user-profile-info-value">
                   {profile.email || "Not provided"}
                 </div>
               </div>
 
-              <div className="info-card">
-                <div className="info-label">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiPhone />
                   Phone Number
                 </div>
-                <div className="info-value">
+                <div className="user-profile-info-value">
                   {profile.phoneNumber || "Not provided"}
                 </div>
               </div>
 
-              <div className="info-card">
-                <div className="info-label">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiShield />
                   Role
                 </div>
-                <div className="info-value">
-                  <span className="role-badge">
+                <div className="user-profile-info-value">
+                  <span className="user-profile-role-badge">
                     {ROLE_MAP[profile.roleId] || "Unknown"}
                   </span>
                 </div>
               </div>
 
-              <div className="info-card">
-                <div className="info-label">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiCheckCircle />
                   Verification Status
                 </div>
-                <div className="info-value">
+                <div className="user-profile-info-value">
                   <span
-                    className={`status-badge ${
+                    className={`user-profile-status-badge ${
                       profile.isVerified
-                        ? "status-verified"
-                        : "status-unverified"
+                        ? "user-profile-status-verified"
+                        : "user-profile-status-unverified"
                     }`}
                   >
                     {profile.isVerified ? (
@@ -369,15 +376,17 @@ const UserProfile = () => {
                 </div>
               </div>
 
-              <div className="info-card">
-                <div className="info-label">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiCheckCircle />
                   Account Status
                 </div>
-                <div className="info-value">
+                <div className="user-profile-info-value">
                   <span
-                    className={`status-badge ${
-                      profile.isActive ? "status-active" : "status-inactive"
+                    className={`user-profile-status-badge ${
+                      profile.isActive
+                        ? "user-profile-status-active"
+                        : "user-profile-status-inactive"
                     }`}
                   >
                     {profile.isActive ? (
@@ -395,12 +404,12 @@ const UserProfile = () => {
                 </div>
               </div>
 
-              <div className="info-card">
-                <div className="info-label">
+              <div className="user-profile-info-card">
+                <div className="user-profile-info-label">
                   <FiCalendar />
                   Member Since
                 </div>
-                <div className="info-value">
+                <div className="user-profile-info-value">
                   {profile.createdAt
                     ? new Date(profile.createdAt).toLocaleDateString("en-US", {
                         year: "numeric",
@@ -412,8 +421,11 @@ const UserProfile = () => {
               </div>
             </div>
 
-            <div className="profile-actions">
-              <button onClick={handleEdit} className="action-btn btn-primary">
+            <div className="user-profile-actions">
+              <button
+                onClick={handleEdit}
+                className="user-profile-action-btn user-profile-btn-primary"
+              >
                 <FiEdit3 />
                 Edit Profile
               </button>

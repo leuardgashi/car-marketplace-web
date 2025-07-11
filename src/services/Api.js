@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // API base URL
-const API_BASE_URL = "http://localhost:8888/api";
+const API_BASE_URL = "http://192.168.200.250:8888/api";
 
 // Create axios instance
 const api = axios.create({
